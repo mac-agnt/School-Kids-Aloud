@@ -5,79 +5,73 @@
    - tasks: due = days from today */
 
 export const CAL_PEOPLE = {
-  me:     {name:"Martin Kilbride", initials:"MK", tint:"var(--accent)"},
-  aoife:  {name:"Aoife Nolan", initials:"AN", tint:"#9fd6f0"},
-  tom:    {name:"Tom Walsh", initials:"TW", tint:"#e6c78a"},
-  niamh:  {name:"Niamh Cronin", initials:"NC", tint:"#c8b4f0"},
-  seamus: {name:"Séamus Byrne", initials:"SB", tint:"#e2a08c"},
-  dermot: {name:"Dermot Casey", initials:"DC", tint:"#a8e0c0"},
-  brian:  {name:"Brian Hegarty", initials:"BH", tint:"#f0c48a"}
+  me:       {name:"Jade Singh", initials:"JS", tint:"var(--accent)"},
+  laura:    {name:"Laura Fitzpatrick", initials:"LF", tint:"#9fd6f0"},
+  megan:    {name:"Megan Doherty", initials:"MD", tint:"#7fdcd2"},
+  grainne:  {name:"Gráinne Moran", initials:"GM", tint:"#f0a8d2"},
+  sinead:   {name:"Sinéad Keogh", initials:"SK", tint:"#a8e0c0"},
+  paul:     {name:"Paul Rafferty", initials:"PR", tint:"#f0d27a"},
+  aoibhinn: {name:"Aoibhinn Walsh", initials:"AW", tint:"#c8b4f0"},
+  jess:     {name:"Jess Okafor", initials:"JO", tint:"#f5b07a"},
+  deirdre:  {name:"Deirdre Costello", initials:"DC", tint:"#e6c78a"}
 };
 
 /* kind: meeting | call | routine (an agent runs it) | focus (time blocked for work) */
 export const CAL_SERIES = [
-  {id:"s-brief", title:"Morning briefing", kind:"routine", days:[1,2,3,4,5], start:"07:00", end:"07:30",
-   agent:"Briefing Agent", note:"Reads the whole business overnight and posts the two things that need you to Home and WhatsApp."},
-  {id:"s-report", title:"Weekly management report", kind:"routine", days:[1], start:"08:00", end:"08:30",
-   agent:"Chief of Staff", note:"Pulls last week's numbers from every area and sends one page to the management team."},
-  {id:"s-huddle", title:"Counter huddle", kind:"meeting", days:[1,2,3,4,5], start:"08:30", end:"09:00",
-   who:["me","niamh","tom"], place:"Little Island trade counter"},
-  {id:"s-dispatch", title:"Van dispatch", kind:"meeting", days:[1,2,3,4,5], start:"08:45", end:"09:20",
-   who:["tom","seamus"], place:"Yard"},
-  {id:"s-chase", title:"Chase unpaid invoices", kind:"routine", days:[1,2,3,4,5], start:"09:30", end:"10:00",
-   agent:"Finance Agent", note:"Drafts reminders for invoices past 14 days and parks them for Aoife to approve."},
-  {id:"s-stock", title:"Weekly stock check", kind:"routine", days:[4], start:"09:30", end:"10:15",
-   agent:"Stock Watch", note:"Compares reorder points against the week's jobs and raises the purchase order lines."},
-  {id:"s-supplier-tue", title:"Supplier calls", kind:"call", days:[2], start:"14:00", end:"17:30",
-   who:["me","aoife"], meet:true},
-  {id:"s-supplier-thu", title:"Supplier calls", kind:"call", days:[4], start:"10:30", end:"13:30",
-   who:["me","aoife"], meet:true},
+  {id:"s-brief", title:"Morning briefing", kind:"routine", days:[1,2,3,4,5], start:"08:20", end:"08:30",
+   agent:"Executive Assistant", note:"Reads every centre overnight and puts the things that need Jade on Home and in the Briefing."},
+  {id:"s-match", title:"Waiting list match", kind:"routine", days:[1,2,3,4,5], start:"08:00", end:"08:20",
+   agent:"Capacity Planner", note:"Checks every session for free places and ranks waiting families by the configured rules. Staff approve every offer."},
+  {id:"s-policy", title:"Policy reminders", kind:"routine", days:[1,2,3,4,5], start:"09:00", end:"09:15",
+   agent:"Compliance Assistant", note:"Lists families and staff who have not acknowledged the current version of a policy, and prepares reminders for approval."},
+  {id:"s-managers", title:"Centre managers check-in", kind:"call", days:[1], start:"09:30", end:"10:15",
+   who:["me","laura","grainne","aoibhinn","deirdre"], meet:true},
+  {id:"s-admissions", title:"Admissions review", kind:"meeting", days:[2,4], start:"10:30", end:"11:00",
+   who:["me","megan"], place:"Head office, Luttrellstown Way"},
+  {id:"s-attendance", title:"Daily attendance check", kind:"routine", days:[1,2,3,4,5], start:"13:00", end:"13:15",
+   agent:"Workforce Coordinator", note:"Compares children expected with staff rostered at each centre and flags any session below the configured staffing rule."},
+  {id:"s-finance", title:"Fees and funding", kind:"call", days:[3], start:"15:00", end:"15:45",
+   who:["me","paul"], meet:true},
   {id:"s-timesheet", title:"Timesheet reminder", kind:"routine", days:[5], start:"15:00", end:"15:20",
-   agent:"Operations", note:"Nudges anyone without a timesheet for the week."},
-  {id:"s-oncall", title:"Weekend on-call handover", kind:"routine", days:[5], start:"16:30", end:"17:00",
-   agent:"Chief of Staff", note:"Hands the weekend call-out rota to whoever is on."}
+   agent:"Workforce Coordinator", note:"Nudges anyone without hours filed for the week, then sends Sinéad the list."}
 ];
 
 export const CAL_EVENTS = [
-  {day:-5, title:"Casey Builders site walk", kind:"meeting", start:"11:00", end:"12:00", who:["me","dermot"], place:"Carrigaline phase two"},
-  {day:-3, title:"Gas Safe audit prep", kind:"focus", start:"14:00", end:"16:00", who:["me","seamus"]},
-  {day:-2, title:"Fitzgerald Heating credit review", kind:"call", start:"10:00", end:"10:45", who:["me","aoife"], meet:true},
-  {day:0, title:"Gas Safe renewal, Séamus", kind:"meeting", start:"15:30", end:"16:30", who:["me","seamus"], place:"Head office"},
-  {day:0, title:"Fitzgerald Heating quote", kind:"call", start:"18:00", end:"18:30", who:["me"], meet:true},
-  {day:1, title:"Riverside block C handover", kind:"meeting", start:"11:00", end:"11:45", who:["me","tom"], place:"Riverside, Douglas"},
-  {day:1, title:"Van 04 inspection", kind:"meeting", start:"12:15", end:"13:00", who:["tom"], place:"Ballincollig depot"},
-  {day:2, title:"Casey Builders account review", kind:"call", start:"10:15", end:"11:15", who:["me","aoife","dermot"], meet:true},
-  {day:2, title:"Lease call, Hegarty Property", kind:"call", start:"15:00", end:"15:45", who:["me","brian"], meet:true},
-  {day:2, title:"Call Dermot about copper", kind:"call", start:"16:15", end:"16:30", who:["me","dermot"]},
-  {day:3, title:"Ballincollig lease decision", kind:"meeting", start:"12:00", end:"12:45", who:["me","tom"], place:"Head office"},
-  {day:4, title:"Month-end review with Aoife", kind:"call", start:"15:30", end:"17:45", who:["me","aoife"], meet:true},
-  {day:5, title:"Mallow yard stock count", kind:"focus", start:"08:00", end:"10:15", who:["me","niamh"], place:"Mallow yard"},
-  {day:7, title:"Q1 pricing review", kind:"meeting", start:"10:00", end:"11:30", who:["me","aoife","tom"], place:"Head office"},
-  {day:8, title:"Depot move, removals", kind:"focus", start:"10:30", end:"13:00", who:["me","tom","niamh"], place:"Ballincollig depot"},
-  {day:9, title:"Munster Plumbing account meeting", kind:"meeting", start:"14:00", end:"15:00", who:["me","aoife"]},
-  {day:11, title:"Christmas opening hours sign-off", kind:"call", start:"11:00", end:"11:30", who:["me","niamh"], meet:true}
+  {day:-5, title:"Halloween camp review", kind:"meeting", start:"11:00", end:"12:00", who:["me","laura"], place:"Head office"},
+  {day:-3, title:"Collection Policy v4 sign-off", kind:"focus", start:"14:00", end:"15:30", who:["me","laura"]},
+  {day:-1, title:"Whelan registration review", kind:"call", start:"11:00", end:"11:30", who:["megan"], meet:true},
+  {day:0, title:"Payroll cut-off check", kind:"call", start:"16:00", end:"16:30", who:["me","sinead"], meet:true},
+  {day:1, title:"Broombridge January offers", kind:"focus", start:"11:30", end:"12:30", who:["me","megan","aoibhinn"]},
+  {day:1, title:"Preschool open morning planning", kind:"meeting", start:"16:00", end:"16:45", who:["deirdre","megan"], place:"Luttrellstown"},
+  {day:2, title:"Castleknock cover: Ciarán off sick", kind:"meeting", start:"13:00", end:"13:20", who:["grainne","jess"], place:"Castleknock Parish Centre"},
+  {day:2, title:"Christmas camp planning", kind:"meeting", start:"10:00", end:"11:00", who:["me","laura","deirdre"], place:"Head office"},
+  {day:3, title:"Whelan start prep with Gráinne", kind:"call", start:"10:15", end:"10:45", who:["megan","grainne"], meet:true},
+  {day:3, title:"Summer Camps 2027 campaign review", kind:"meeting", start:"14:00", end:"15:00", who:["me","laura"], place:"Head office"},
+  {day:4, title:"December timesheets sign-off", kind:"focus", start:"11:00", end:"12:00", who:["sinead"]},
+  {day:7, title:"Christmas camp, day one", kind:"meeting", start:"08:00", end:"09:00", who:["laura","grainne","deirdre"], place:"Castleknock and Luttrellstown"},
+  {day:8, title:"Christmas camp, day two", kind:"meeting", start:"08:00", end:"09:00", who:["laura","deirdre"], place:"Luttrellstown"},
+  {day:21, title:"January starters: Ella Whelan first day", kind:"meeting", start:"13:20", end:"14:00", who:["grainne"], place:"Castleknock Parish Centre"}
 ];
 
 /* All-day checklists on the given weekdays. The first one is already ticked on past days. */
 export const CAL_CHECKLISTS = [
-  {title:"Van safety checks", days:[1,3,5]},
-  {title:"Counter opening checklist", days:[1,3,5]},
-  {title:"Credit control review", days:[1,3,5]}
+  {title:"Collection lists checked", days:[1,2,3,4,5]},
+  {title:"Registers closed and signed", days:[1,3,5]},
+  {title:"Fire doors and exits walk", days:[1,3]}
 ];
 
 /* Up next. leverage: 1 to 5, how much finishing it moves the business. mins: how long it takes. */
 export const CAL_TASKS = [
-  {title:"Chase INV-10428, Dunne & Sons", due:-2, leverage:5, priority:"High", mins:30},
-  {title:"Send Dunne & Sons payment plan", due:0, leverage:5, priority:"High", mins:30},
-  {title:"Approve purchase order PO-4471", due:0, leverage:5, priority:"High", mins:15},
-  {title:"Ballincollig lease decision", due:1, leverage:5, priority:"High", mins:60},
-  {title:"Review the Xero posting rules", due:1, leverage:4, priority:"Medium", mins:45},
-  {title:"Reassign Van 04 jobs off Ballincollig", due:0, leverage:4, priority:"High", mins:45},
-  {title:"Month-end accruals", due:2, leverage:4, priority:"Medium", mins:60},
-  {title:"Sign off August counter stocktake", due:-5, leverage:3, priority:"Medium", mins:30},
-  {title:"Call Casey Builders about Thursday", due:0, leverage:3, priority:"Medium", mins:15},
-  {title:"Review the Q1 price list", due:2, leverage:3, priority:"Medium", mins:45},
-  {title:"Renew Séamus's Gas Safe certificate", due:5, leverage:3, priority:"Medium", mins:30},
-  {title:"Book removals for the depot move", due:6, leverage:2, priority:"Low", mins:30},
-  {title:"Update the installer onboarding page", due:9, leverage:2, priority:"Low", mins:45}
+  {title:"Approve Broombridge offer to the Hayes family", due:0, leverage:5, priority:"High", mins:15},
+  {title:"Confirm Castleknock cover for Wednesday", due:0, leverage:5, priority:"High", mins:10},
+  {title:"Send the Whelan welcome pack", due:1, leverage:4, priority:"High", mins:10},
+  {title:"Approve Collection Policy v4 reminders", due:1, leverage:4, priority:"Medium", mins:10},
+  {title:"Review a possible duplicate family", due:2, leverage:3, priority:"Medium", mins:15},
+  {title:"Approve December timesheets", due:3, leverage:4, priority:"Medium", mins:45},
+  {title:"Reconcile NCS claims for November", due:4, leverage:4, priority:"Medium", mins:60},
+  {title:"Book first aid renewal for Gráinne Moran", due:15, leverage:3, priority:"Medium", mins:15},
+  {title:"Garda vetting renewal for Zofia Nowak", due:13, leverage:3, priority:"Medium", mins:20},
+  {title:"Approve Summer Camps 2027 campaign", due:2, leverage:3, priority:"Medium", mins:20},
+  {title:"Preschool open morning flyer", due:7, leverage:2, priority:"Low", mins:30},
+  {title:"Update the staff handbook phone policy", due:9, leverage:2, priority:"Low", mins:45}
 ];

@@ -30,7 +30,7 @@
   white-space:nowrap;text-align:left;color:color-mix(in srgb,var(--ac) 62%,var(--ink));
   border:1px solid color-mix(in srgb,var(--ac) 34%,transparent);background:color-mix(in srgb,var(--ac) 9%,var(--surface));
   transition:background-color .18s var(--ease),border-color .18s var(--ease),transform .18s var(--ease)}
-:is([data-theme="light"],[data-theme="warm"],[data-theme="mist"],[data-theme="sand"]) .ac{color:color-mix(in srgb,var(--ac) 46%,var(--ink));border-color:color-mix(in srgb,var(--ac) 58%,transparent);
+:is(:is([data-theme="light"],[data-theme="aloud"]),[data-theme="warm"],[data-theme="mist"],[data-theme="sand"]) .ac{color:color-mix(in srgb,var(--ac) 46%,var(--ink));border-color:color-mix(in srgb,var(--ac) 58%,transparent);
   background:color-mix(in srgb,var(--ac) 14%,var(--surface))}
 .ac-name{min-width:0;overflow:hidden;text-overflow:ellipsis}
 button.ac{cursor:pointer}
@@ -46,8 +46,8 @@ button.ac:focus-visible{outline:2px solid var(--accent-line);outline-offset:2px}
 .aw.is-lit::after{opacity:.75}
 .aw.is-lit.is-strong::after{opacity:1}
 .aw.is-lit{border-color:color-mix(in srgb,var(--wash) 22%,var(--border))}
-:is([data-theme="light"],[data-theme="warm"],[data-theme="mist"],[data-theme="sand"]) .aw.is-lit::after{opacity:.55}
-:is([data-theme="light"],[data-theme="warm"],[data-theme="mist"],[data-theme="sand"]) .aw.is-lit.is-strong::after{opacity:.75}
+:is(:is([data-theme="light"],[data-theme="aloud"]),[data-theme="warm"],[data-theme="mist"],[data-theme="sand"]) .aw.is-lit::after{opacity:.55}
+:is(:is([data-theme="light"],[data-theme="aloud"]),[data-theme="warm"],[data-theme="mist"],[data-theme="sand"]) .aw.is-lit.is-strong::after{opacity:.75}
 
 /* ── note: what went wrong, and one way out ────────────────────────────── */
 .an{display:flex;align-items:center;gap:12px;min-width:0}

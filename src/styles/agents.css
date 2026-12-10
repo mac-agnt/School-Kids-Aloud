@@ -16,7 +16,7 @@
 /* every face on this page sits in the same shallow well as the org chart's */
 .ag-row-well,.ag-orb-well,.ag-who-well{--ag-recess:inset 0 2px 6px rgba(0,0,0,.5),inset 0 -1px 0 rgba(255,255,255,.05);display:grid;place-items:center;flex:none;
   border-radius:50%;background:var(--bg);box-shadow:var(--ag-recess),0 0 0 1px var(--border);transition:box-shadow .2s var(--ease),transform .3s cubic-bezier(.32,1.28,.48,1)}
-:is([data-theme="light"],[data-theme="warm"],[data-theme="mist"],[data-theme="sand"]) :is(.ag-row-well,.ag-orb-well,.ag-who-well){
+:is(:is([data-theme="light"],[data-theme="aloud"]),[data-theme="warm"],[data-theme="mist"],[data-theme="sand"]) :is(.ag-row-well,.ag-orb-well,.ag-who-well){
   --ag-recess:inset 0 2px 5px rgba(17,17,20,.12),inset 0 -1px 0 rgba(255,255,255,.9)}
 
 /* overview strip: the team as a row of faces, what they are doing, the way to the org chart */
@@ -519,8 +519,8 @@ input.ag-name:focus{background:var(--surface-2);box-shadow:0 0 0 2px var(--accen
 @keyframes agMiniIn{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
 @keyframes agMiniOut{to{opacity:0;transform:translateX(28px)}}
 .ag-mini.is-leaving{animation:agMiniOut .19s cubic-bezier(.4,0,1,1) both}
-:is([data-theme="light"],[data-theme="warm"],[data-theme="mist"],[data-theme="sand"]) .ag-mini{box-shadow:-18px 0 56px rgba(20,22,28,.12)}
-:is([data-theme="light"],[data-theme="warm"],[data-theme="mist"],[data-theme="sand"]) .ag-studio-box{box-shadow:0 30px 80px rgba(20,22,28,.16)}
+:is(:is([data-theme="light"],[data-theme="aloud"]),[data-theme="warm"],[data-theme="mist"],[data-theme="sand"]) .ag-mini{box-shadow:-18px 0 56px rgba(20,22,28,.12)}
+:is(:is([data-theme="light"],[data-theme="aloud"]),[data-theme="warm"],[data-theme="mist"],[data-theme="sand"]) .ag-studio-box{box-shadow:0 30px 80px rgba(20,22,28,.16)}
 .ag-mini-head{flex:none;display:flex;align-items:center;gap:11px;padding:14px 14px 12px 16px}
 .ag-mini-mark{width:34px;height:34px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:11px;background:var(--accent-soft);color:var(--accent)}
 .ag-mini-title{flex:1;min-width:0}

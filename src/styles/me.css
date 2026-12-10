@@ -11,3 +11,13 @@
 .me-status .ui-seg{display:flex;width:100%}
 .me-status .ui-seg button{flex:1;justify-content:center;padding:0 4px;font-size:11.5px}
 .me-status-note{margin:8px 2px 0;min-height:30px;font-size:11.5px;line-height:1.35;color:var(--dim);animation:fadeIn .3s var(--ease) both}
+
+/* Compact status selector: one line, the choices in a menu that opens upward. */
+.me-status.is-compact{margin-top:0}
+.me-status.is-compact .ui-menu{top:auto;bottom:calc(100% + 8px);transform-origin:bottom left}
+.me-status-btn{height:28px;display:inline-flex;align-items:center;gap:7px;padding:0 10px 0 9px;border-radius:999px;border:1px solid var(--border);background:var(--surface);
+  color:var(--body);font:inherit;font-size:12px;font-weight:500;cursor:pointer;transition:border-color .15s var(--ease),color .15s var(--ease)}
+.me-status-btn:hover,.me-status-btn[aria-expanded="true"]{border-color:var(--border-strong);color:var(--ink)}
+.me-dot{width:8px;height:8px;border-radius:50%;flex:none;background:var(--ok)}
+.me-dot.is-focus{background:var(--warn)}
+.me-dot.is-away{background:none;box-shadow:inset 0 0 0 2px var(--faint)}

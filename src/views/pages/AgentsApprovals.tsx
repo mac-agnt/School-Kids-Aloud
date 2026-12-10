@@ -4,6 +4,7 @@ import { arr } from "../../runtime/template";
 import "../../styles/tasks.css";
 import { sentence } from "../overlays/WorkViewer";
 import { Ico } from "./work/Ico";
+import SkaApprovals from "../../ska/agents/SkaApprovals";
 
 type Props = { v: any };
 type Ghost = { row: any; index: number; stamp: number };
@@ -18,7 +19,7 @@ const toneOfDot = (d: unknown): Tone => (/--ok/.test(String(d)) ? "ok" : /--warn
 const ago = (age: string) => (/^\d+\s*(m|h|d|min|mins|hours?|days?)$/i.test(age.trim()) ? `${age} ago` : age);
 
 /* Pull the money out of the request so it can sit on the right, big and tabular.
-   "Purchase order PO-4471 — €14,280" → name "Purchase order PO-4471", amount "€14,280".
+   "Purchase order PO-4471, €14,280" → name "Purchase order PO-4471", amount "€14,280".
    A limit change carries its amounts in the subject: "€10,000 → €18,000 · raised by …". */
 function readRequest(a: any) {
   const title = String(a?.title ?? "");
@@ -26,7 +27,7 @@ function readRequest(a: any) {
   const inTitle = title.match(MONEY);
   if (inTitle) {
     const amount = inTitle[inTitle.length - 1];
-    const name = title.slice(0, title.lastIndexOf(amount)).replace(/[\s—–-]+$/, "").trim() || title;
+    const name = title.slice(0, title.lastIndexOf(amount)).replace(/[\s, –-]+$/, "").trim() || title;
     return { name, amount, note: "", sub: subject };
   }
   const parts = subject.split(" · ");
@@ -95,6 +96,8 @@ export default function AgentsApprovals({ v }: Props) {
   return (
     <div className="ui-page">
       <PageHead title={ap.title ?? "Approvals"} sub={meta} />
+      {/* School Kids Aloud agent proposals, from the shared store. */}
+      <SkaApprovals />
 
       <div className="ui-grid is-4 tk-stats">
         {stats.map((s: any, i: number) => (

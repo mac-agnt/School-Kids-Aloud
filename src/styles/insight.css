@@ -6,7 +6,7 @@
 /* Lit from below in the accent: the mark of something an agent made. */
 .in-card::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
   background:radial-gradient(90% 70% at 50% 128%,color-mix(in srgb,var(--accent) 30%,transparent) 0%,color-mix(in srgb,var(--accent) 9%,transparent) 50%,transparent 78%)}
-:is([data-theme="light"],[data-theme="warm"],[data-theme="mist"],[data-theme="sand"]) .in-card::after{opacity:.6}
+:is(:is([data-theme="light"],[data-theme="aloud"]),[data-theme="warm"],[data-theme="mist"],[data-theme="sand"]) .in-card::after{opacity:.6}
 .in-card.is-fresh{animation:inRise .5s cubic-bezier(.2,.9,.2,1) backwards}
 @keyframes inRise{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
 /* One band of light, once. */

@@ -5,7 +5,7 @@
 .mx-top{position:relative}
 .mx-backdrop{position:absolute;left:-32px;right:-32px;top:-26px;height:330px;z-index:0;pointer-events:none;opacity:.5;
   -webkit-mask-image:linear-gradient(180deg,#000 35%,transparent 100%);mask-image:linear-gradient(180deg,#000 35%,transparent 100%)}
-[data-theme="light"] .mx-backdrop,[data-theme="warm"] .mx-backdrop,[data-theme="mist"] .mx-backdrop,[data-theme="sand"] .mx-backdrop{display:none}
+:is([data-theme="light"],[data-theme="aloud"]) .mx-backdrop,[data-theme="warm"] .mx-backdrop,[data-theme="mist"] .mx-backdrop,[data-theme="sand"] .mx-backdrop{display:none}
 
 /* ── header ──────────────────────────────────────────────────────────── */
 .mx-head{position:relative;z-index:1;display:flex;align-items:flex-end;justify-content:space-between;gap:16px}

@@ -110,6 +110,13 @@ export default function Home({ v }: { v: any }) {
                 </button>
               </div>
             )}
+            {empty && (v.suggestions || []).length > 0 && (
+              <div className="hm-try" aria-label="Example questions">
+                {(v.suggestions as { label: string; run: () => void }[]).map((x) => (
+                  <button key={x.label} type="button" onClick={x.run}>{x.label}</button>
+                ))}
+              </div>
+            )}
           </div>
           {empty && <div className="hm-spacer" />}
         </div>

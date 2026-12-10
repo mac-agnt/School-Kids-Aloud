@@ -32,7 +32,7 @@ const FILTERS: [Filter, string][] = [["all", "All"], ["page", "Pages"], ["sheet"
 const ACCESS_OPTS: [Access, string, string][] = [
   ["me", "Only me", "Nobody else can open it"],
   ["people", "Specific people", "Aoife, Tom and Niamh"],
-  ["company", "Company", "Everyone at Kilbride Group"],
+  ["company", "Company", "Everyone at School Kids Aloud"],
   ["public", "Anyone with the link", "No sign-in needed to view"],
 ];
 

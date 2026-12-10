@@ -11,6 +11,7 @@ import { AgentLive } from "./agents/AgentLive";
 import { TeamSeg, goOrg, openAgentChat, useSendLater } from "./agents/nav";
 import { BY_ID, DEPT_BY_ID, EX, tablesOf, tierOf } from "./agents/orgModel";
 import { Tool } from "./agents/OrgParts";
+import SkaAgentFolds from "../../ska/agents/SkaAgentFolds";
 
 type Props = { v: any };
 type Dest = { label: string; go: () => void };
@@ -1053,6 +1054,9 @@ function AgentDetails({ v, agent, status, tone, when, routine, routineName, memb
           ))}
         </Fold>
       )}
+
+      {/* School Kids Aloud: responsibilities, pause, approvals, runs and an example, from the shared store. */}
+      {!agent.isGroup && <SkaAgentFolds agent={agent} Fold={Fold} fold={fold} start={i} />}
 
       <div className="ag-info-actions">
         <Btn variant="secondary" icon={<Icon d={P.tune} size={14} w={1.8} />} onClick={onTune}>

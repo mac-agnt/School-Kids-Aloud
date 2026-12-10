@@ -1,0 +1,82 @@
+/* Finance and the Commercial dashboard. Theme tokens only. */
+.fi-money{font-family:var(--mono);font-variant-numeric:tabular-nums;color:var(--ink)}
+.fi-money.is-bad{color:var(--bad)}
+.fi-money.is-ok{color:var(--ok)}
+.fi-money.is-warn{color:var(--warn)}
+.fi-locked{display:inline-flex;align-items:center;gap:5px;padding:1px 7px;border-radius:6px;border:1px dashed var(--border-strong);font-size:11.5px;color:var(--dim);white-space:nowrap}
+
+.fi-figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+@container page (max-width:900px){.fi-figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fi-fig{display:flex;flex-direction:column;gap:4px;min-width:0;padding:16px 18px;border-radius:var(--card-r,16px);border:1px solid var(--border);background:var(--surface);
+  animation:springIn .5s var(--ease) backwards}
+.fi-fig-label{font-size:12px;color:var(--dim)}
+.fi-fig-value{font-size:26px;font-weight:600;letter-spacing:-.9px;line-height:1.1;color:var(--ink);font-variant-numeric:tabular-nums}
+.fi-fig-value .fi-money{font-family:inherit}
+.fi-fig-note{font-size:11.5px;color:var(--faint)}
+.fi-fig.is-bad .fi-fig-value,.fi-fig.is-bad .fi-money{color:var(--bad)}
+.fi-fig.is-ok .fi-fig-value{color:var(--ok)}
+
+.fi-chart{margin:0}
+.fi-chart svg{display:block;width:100%;height:auto}
+.fi-grid{stroke:var(--border);stroke-width:1}
+.fi-axis{font-size:11px;fill:var(--faint);font-family:var(--ui)}
+.fi-bar{animation:fiRise .55s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i,0) * 50ms);transform-box:fill-box}
+.fi-line{fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round;opacity:.75}
+.fi-dot{fill:var(--surface);stroke:var(--ink);stroke-width:2}
+.fi-legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:8px;font-size:12px;color:var(--dim)}
+.fi-legend span{display:inline-flex;align-items:center;gap:6px}
+.fi-legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.fi-legend i.is-line{height:2px;border-radius:1px;background:var(--ink)}
+@keyframes fiRise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.fi-ring{position:relative;display:inline-flex;flex:none}
+.fi-ring-track{fill:none;stroke:var(--track);stroke-width:14}
+.fi-ring-centre{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:11.5px;color:var(--dim)}
+.fi-ring-centre b{font-size:18px;color:var(--ink);font-weight:600;letter-spacing:-.4px}
+.fi-keyed{display:flex;flex-direction:column;gap:8px;min-width:0;flex:1}
+.fi-keyed div{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--body)}
+.fi-keyed i{width:10px;height:10px;border-radius:3px;flex:none}
+.fi-keyed b{margin-left:auto;font-weight:500;color:var(--ink);font-family:var(--mono);font-variant-numeric:tabular-nums}
+.fi-ringrow{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+
+.fi-age{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.fi-age>div{padding:12px 14px;border-radius:12px;background:var(--surface-2)}
+.fi-age span{display:block;font-size:11.5px;color:var(--dim)}
+.fi-age b{display:block;margin-top:4px;font-size:18px;font-weight:600;color:var(--ink)}
+.fi-age em{font-style:normal;font-size:11.5px;color:var(--faint)}
+
+.fi-rates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@container page (max-width:720px){.fi-rates{grid-template-columns:minmax(0,1fr)}}
+.fi-rate{display:flex;flex-direction:column;gap:6px}
+.fi-rate-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.fi-rate-top b{font-size:22px;font-weight:600;letter-spacing:-.6px;color:var(--ink)}
+.fi-rate-top span{font-size:12px;color:var(--dim)}
+
+.fi-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@container page (max-width:760px){.fi-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fi-steps>div{padding:12px 14px;border-radius:12px;border:1px solid var(--border);font-size:12.5px;line-height:1.5;color:var(--body)}
+.fi-steps b{display:block;margin-bottom:3px;font-size:12px;color:var(--ink)}
+
+.fi-lines{display:flex;flex-direction:column}
+.fi-line-row{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:10px;padding:8px 0;border-top:1px solid var(--border);font-size:12.5px;color:var(--body);align-items:baseline}
+.fi-line-row:first-child{border-top:0}
+.fi-line-row small{display:block;color:var(--faint);font-size:11px}
+
+/* Commercial dashboard: yellow identity, used on the mark and one chart only */
+.cm-mark{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--sk-yellow);margin-right:8px;vertical-align:1px}
+.cm-head-rule{height:3px;width:48px;border-radius:2px;background:var(--sk-yellow);margin:0 0 14px}
+.cm-centres{display:flex;flex-direction:column;gap:12px}
+.cm-centre{display:grid;grid-template-columns:120px minmax(0,1fr) 92px 96px;gap:12px;align-items:center;font-size:12.5px;color:var(--body)}
+.cm-centre b{color:var(--ink);font-weight:500}
+.cm-centre .sk-num{text-align:right}
+@container page (max-width:640px){.cm-centre{grid-template-columns:96px minmax(0,1fr) 72px}.cm-centre>:last-child{display:none}}
+.cm-camps{display:flex;flex-direction:column;gap:10px}
+.cm-camp{display:grid;grid-template-columns:110px minmax(0,1fr) 110px;gap:12px;align-items:center;font-size:12.5px}
+.cm-camp-bar{position:relative;height:10px;border-radius:5px;background:color-mix(in oklab,var(--sk-yellow) 16%,transparent);overflow:hidden}
+.cm-camp-bar span{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:var(--sk-yellow);transform-origin:left;animation:mkGrow .6s cubic-bezier(.16,1,.3,1) both}
+.cm-camp .sk-num{text-align:right;color:var(--ink)}
+.cm-link{cursor:pointer}
+.cm-link:hover{border-color:var(--border-strong)}
+@keyframes mkGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+@media (prefers-reduced-motion:reduce){.fi-bar,.fi-fig,.cm-camp-bar span{animation:none}}

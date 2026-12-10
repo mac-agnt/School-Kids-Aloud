@@ -4,6 +4,7 @@ import { InsightTiles, readFigure } from "../../components/insight";
 import { Btn, Chip, hueOf, type Tone } from "../../components/ui";
 import { ORCH } from "../../logic/orgData";
 import { Ico } from "./work/Ico";
+import { RecordLink } from "../../ska/ui";
 
 /* Home's conversation. Your questions sit on the right; Pulse answers on the left as the agent
    it is: its ball goes to work while the tool runs, the answer is written out word by word the
@@ -27,6 +28,7 @@ type Msg = {
   confirmHash?: string;
   hasActions?: boolean;
   actions?: Action[];
+  links?: { id: string; label: string }[];
 };
 
 const still = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -105,7 +107,7 @@ function Rows({ cols, rows, source }: { cols: string[]; rows: { cells: Cell[] }[
     const vals = rows.map((r) => String(r.cells[ci]?.v ?? ""));
     if (ci > 0 && STATUS_COL.test(c)) return "status";
     if (WHO_COL.test(c)) return "who";
-    if (ci > 0 && vals.every((x) => NUM.test(x) || x === "—")) return "num";
+    if (ci > 0 && vals.every((x) => NUM.test(x) || x === "-")) return "num";
     return ci === 0 ? "name" : "text";
   });
   // The first column of amounts gets a bar under each figure, so the biggest reads at a glance.
@@ -258,6 +260,12 @@ function PulseMsg({ m, id, played }: { m: Msg; id: string; played: Set<string> }
             </div>
             <p>{m.confirmSummary}</p>
             <Actions actions={m.actions || []} />
+          </div>
+        )}
+        {r.done && (m.links || []).length > 0 && (
+          <div className="hm-reclinks">
+            <span>Records used</span>
+            {(m.links || []).map((l) => <RecordLink key={l.id} id={l.id}>{l.label}</RecordLink>)}
           </div>
         )}
         {r.done && m.hasActions && <Actions actions={m.actions || []} />}

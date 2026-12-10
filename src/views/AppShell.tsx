@@ -13,8 +13,6 @@ import Work from "./pages/Work";
 import Records from "./pages/Records";
 import RecordsFiles from "./pages/RecordsFiles";
 import RecordsOntology from "./pages/RecordsOntology";
-import Activity from "./pages/Activity";
-import Settings from "./pages/Settings";
 import Agents from "./pages/Agents";
 import OrgChart from "./pages/agents/OrgChart";
 import RecordsContacts from "./pages/RecordsContacts";
@@ -30,6 +28,14 @@ import AgentStudio from "./overlays/AgentStudio";
 import NewRecordDialog from "./overlays/NewRecordDialog";
 import CommandPalette from "./overlays/CommandPalette";
 import BackgroundGallery from "./overlays/BackgroundGallery";
+import SkaView from "../ska/SkaView";
+import RecordDrawer from "../ska/RecordDrawer";
+import Previews from "../ska/Previews";
+import RoleSwitch from "../ska/RoleSwitch";
+import SkaSettings from "../ska/modules/SkaSettings";
+import SkaActivity from "../ska/modules/SkaActivity";
+import { Toasts } from "../ska/ui";
+import { openPreview, goTab, setIntent } from "../ska/bridge";
 
 type Props = { v: any };
 
@@ -65,6 +71,10 @@ function createMenu(v: any): MenuItem[] {
     { label: "New event", kbd: "E", icon: <Gly d={ICONS.visits} />, onSelect: () => thenPress(work("Calendar")?.go, () => byText("button", "New event")) },
     { label: "Send for signature", kbd: "S", icon: <Gly d={PEN} />, onSelect: () => work("Signatures")?.go() },
     "divider",
+    { label: "New enquiry", kbd: "N", icon: <Gly d={ICONS.records} />, onSelect: () => { setIntent("admissions:new", true); goTab("Admissions", "enquiries"); } },
+    { label: "Parent portal preview", icon: <Gly d={ICONS.records} />, onSelect: () => openPreview("portal") },
+    { label: "Staff mobile preview", icon: <Gly d={ICONS.records} />, onSelect: () => openPreview("staff") },
+    "divider",
     { label: "Ask Helios", kbd: "H", icon: <Gly d={ICONS.helios} />, onSelect: () => v.toggleMini?.() },
   ];
 }
@@ -78,16 +88,15 @@ export default function AppShell({ v }: Props) {
       </div>
       <nav data-rail-nav="1" style={css(v.railOuter)}>
         <div className={v.railOpen ? "rail-brand" : undefined} style={css(cat(v.railRowStyle, v.railOpen ? "" : "margin-bottom:18px"))}>
-          <button className={cx("ix0", "ix1")} onClick={v.toggleRail} title={v.railLabel} style={{"width":"36px","height":"36px","flex":"none","border":"0","borderRadius":"var(--cta-r,11px)","background":"var(--accent-fill,var(--accent))","color":"var(--on-accent)","boxShadow":"var(--accent-glow,none)","cursor":"pointer","display":"flex","alignItems":"center","justifyContent":"center","fontSize":"13px","fontWeight":"600","padding":"0","transition":"transform .2s var(--ease)"}}>
-            {"K"}
-          </button>
+          {v.railOpen ? (
+            <button className="ska-brand" onClick={v.toggleRail} title={v.railLabel} aria-label="School Kids Aloud">
+              <img src="/brand/ska-logo-reversed.webp" alt="School Kids Aloud" width={85} height={34} />
+            </button>
+          ) : (
+            <button className="ska-mark" onClick={v.toggleRail} title={v.railLabel} aria-label="School Kids Aloud" />
+          )}
           <span style={css(v.brandStyle)}>
-            <span style={{"display":"block","fontSize":"15px","fontWeight":"600","letterSpacing":"-.3px","color":"var(--ink)"}}>
-              {"Kilbride Group"}
-            </span>
-            <span style={{"display":"block","marginTop":"2px","fontSize":"9px","fontWeight":"500","letterSpacing":".16em","color":"var(--accent)"}}>
-              {"PULSE · OPERATIONS"}
-            </span>
+            <span className="ska-brand-sub">{"Operations"}</span>
           </span>
           {v.railOpen && (
             <>
@@ -106,7 +115,10 @@ export default function AppShell({ v }: Props) {
           <>
             <div className="me-card">
               <MeRow />
-              <MeStatus />
+              <div className="me-controls">
+                <MeStatus />
+                <RoleSwitch />
+              </div>
               <button className="ix4" onClick={v.goSettings} onPointerEnter={v.setBtnIn} onPointerLeave={v.setBtnOut} style={{"position":"relative","width":"100%","height":"44px","marginTop":"12px","display":"flex","alignItems":"center","gap":"10px","padding":"0 5px 0 16px","background":"var(--surface-2)","border":"1px solid var(--border)","borderRadius":"999px","color":"var(--ink)","fontSize":"14px","fontWeight":"600","letterSpacing":"-.1px","cursor":"pointer","overflow":"hidden","isolation":"isolate","boxShadow":"0 1px 0 rgba(255,255,255,.05) inset,0 2px 8px rgba(0,0,0,.18)","transition":"border-color .4s var(--ease)"}}>
                 <span style={css(v.setDotStyle)} />
                 <span style={css(v.setSheen)} />
@@ -145,10 +157,10 @@ export default function AppShell({ v }: Props) {
               <MeMini />
               <span style={css(v.brandStyle)}>
                 <span style={{"display":"block","fontSize":"14px","fontWeight":"500","color":"var(--ink)"}}>
-                  {"Martin Kilbride"}
+                  {"Jade Singh"}
                 </span>
                 <span style={{"display":"block","marginTop":"2px","fontSize":"12px","color":"var(--faint)"}}>
-                  {"Kilbride Group · Owner"}
+                  {"School Kids Aloud · Director"}
                 </span>
               </span>
             </div>
@@ -173,17 +185,18 @@ export default function AppShell({ v }: Props) {
         <div data-scroll-main="1" style={{"flex":"1","minHeight":"0","overflowY":"auto","overflowX":"hidden","scrollbarWidth":"none"}}>
           {v.isChat && <Home v={v} />}
           {v.isBrief && <Brief v={v} />}
-          {v.isWork && <Work v={v} />}
+          {v.skaView && <SkaView view={v.skaView} />}
+          {v.isWork && !v.skaView && <Work v={v} />}
           {v.isRecords && <Records v={v} />}
           {v.rec?.isContacts && <RecordsContacts v={v} />}
           {v.rec?.isFiles && <RecordsFiles v={v} />}
           {v.rec?.isOntology && <RecordsOntology v={v} />}
           {v.rec?.isData && <RecordsData v={v} />}
           {v.rec?.isCustom && <RecordsCustom v={v} />}
-          {v.isActivity && <Activity v={v} />}
+          {v.isActivity && <SkaActivity tab={v.skaActivity} />}
           {v.act?.detailOpen && <ActivityDetail v={v} />}
-          {v.isSettings && <Settings v={v} />}
-          {v.isDashboard && <Metrics v={v} />}
+          {v.isSettings && <SkaSettings tab="" />}
+          {v.isDashboard && !v.skaView && <Metrics v={v} />}
           {v.isAgents && !v.agentsApprovals && !v.agentsOrg && <Agents v={v} />}
           {v.agentsOrg && <OrgChart v={v} />}
           {v.agentsApprovals && <AgentsApprovals v={v} />}
@@ -211,6 +224,9 @@ export default function AppShell({ v }: Props) {
       {v.newRec?.open && <NewRecordDialog v={v} />}
       {v.paletteOpen && <CommandPalette v={v} />}
       {v.bgGallery?.open && <BackgroundGallery v={v} />}
+      <RecordDrawer />
+      <Previews />
+      <Toasts />
     </div>
     </>
   );

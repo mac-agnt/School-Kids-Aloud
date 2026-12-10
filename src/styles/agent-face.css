@@ -13,9 +13,9 @@
 /* A ball, not a disc: a highlight where the light lands, shade where it turns away. */
 [data-agent-orb] :is(.ao-shade,.ao-gloss,.ao-floor){pointer-events:none}
 [data-agent-orb] :is(.ao-body,.ao-shade,.ao-gloss){transition:rx .4s cubic-bezier(.3,1.3,.5,1),fill .45s cubic-bezier(.2,.8,.2,1)}
-:is([data-theme="light"],[data-theme="warm"],[data-theme="mist"],[data-theme="sand"]) [data-agent-orb] .ao-floor{opacity:.5}
+:is(:is([data-theme="light"],[data-theme="aloud"]),[data-theme="warm"],[data-theme="mist"],[data-theme="sand"]) [data-agent-orb] .ao-floor{opacity:.5}
 /* Light themes take the shell a step deeper so it holds its edge on a pale page. */
-:is([data-theme="light"],[data-theme="warm"],[data-theme="mist"],[data-theme="sand"]) [data-agent-orb][data-look="flat"] .ao-body{fill:color-mix(in srgb,var(--ao-shell) 86%,#1a1208)}
+:is(:is([data-theme="light"],[data-theme="aloud"]),[data-theme="warm"],[data-theme="mist"],[data-theme="sand"]) [data-agent-orb][data-look="flat"] .ao-body{fill:color-mix(in srgb,var(--ao-shell) 86%,#1a1208)}
 
 /* ── hero ──────────────────────────────────────────────────────────────── */
 [data-agent-orb][data-look="hero"]{--ao-top:#fff;--ao-mid:#eceef1;--ao-bot:#b4bac4;--ao-ink:#0b0c0f;--ao-glow:var(--ao-state);--ao-glow-on:0}
@@ -40,12 +40,12 @@
 @keyframes aoHalo{0%,100%{transform:scale(.94);opacity:.72}50%{transform:scale(1.05);opacity:1}}
 
 /* On a pale page the white ball needs an edge and a little weight under it. */
-:is([data-theme="light"],[data-theme="warm"],[data-theme="mist"],[data-theme="sand"]) [data-agent-orb][data-look="hero"]{--ao-mid:#e6e8ec;--ao-bot:#a9b0bb;filter:drop-shadow(0 3px 7px rgba(17,17,20,.16))}
-:is([data-theme="light"],[data-theme="warm"],[data-theme="mist"],[data-theme="sand"]) [data-agent-orb][data-look="hero"] .ao-rim{stroke:rgba(17,17,20,.1);stroke-width:1.2}
-:is([data-theme="light"],[data-theme="warm"],[data-theme="mist"],[data-theme="sand"]) [data-agent-orb][data-look="hero"][data-state="working"]{--ao-mid:#d3e3fa;--ao-bot:#5d9bea}
-:is([data-theme="light"],[data-theme="warm"],[data-theme="mist"],[data-theme="sand"]) [data-agent-orb][data-look="hero"][data-state="thinking"]{--ao-mid:#f8ebc8;--ao-bot:#dfa72c}
-:is([data-theme="light"],[data-theme="warm"],[data-theme="mist"],[data-theme="sand"]) [data-agent-orb][data-look="hero"][data-state="waiting"]{--ao-mid:#e5ddfa;--ao-bot:#a58bef}
-:is([data-theme="light"],[data-theme="warm"],[data-theme="mist"],[data-theme="sand"]) [data-agent-orb][data-look="hero"][data-state="attention"]{--ao-mid:#f8cfcc;--ao-bot:#e88a83}
+:is(:is([data-theme="light"],[data-theme="aloud"]),[data-theme="warm"],[data-theme="mist"],[data-theme="sand"]) [data-agent-orb][data-look="hero"]{--ao-mid:#e6e8ec;--ao-bot:#a9b0bb;filter:drop-shadow(0 3px 7px rgba(17,17,20,.16))}
+:is(:is([data-theme="light"],[data-theme="aloud"]),[data-theme="warm"],[data-theme="mist"],[data-theme="sand"]) [data-agent-orb][data-look="hero"] .ao-rim{stroke:rgba(17,17,20,.1);stroke-width:1.2}
+:is(:is([data-theme="light"],[data-theme="aloud"]),[data-theme="warm"],[data-theme="mist"],[data-theme="sand"]) [data-agent-orb][data-look="hero"][data-state="working"]{--ao-mid:#d3e3fa;--ao-bot:#5d9bea}
+:is(:is([data-theme="light"],[data-theme="aloud"]),[data-theme="warm"],[data-theme="mist"],[data-theme="sand"]) [data-agent-orb][data-look="hero"][data-state="thinking"]{--ao-mid:#f8ebc8;--ao-bot:#dfa72c}
+:is(:is([data-theme="light"],[data-theme="aloud"]),[data-theme="warm"],[data-theme="mist"],[data-theme="sand"]) [data-agent-orb][data-look="hero"][data-state="waiting"]{--ao-mid:#e5ddfa;--ao-bot:#a58bef}
+:is(:is([data-theme="light"],[data-theme="aloud"]),[data-theme="warm"],[data-theme="mist"],[data-theme="sand"]) [data-agent-orb][data-look="hero"][data-state="attention"]{--ao-mid:#f8cfcc;--ao-bot:#e88a83}
 
 /* ── annoyed: poked once too often ─────────────────────────────────────── */
 [data-agent-orb] .ao-eye-alt{opacity:0;fill:var(--ao-tint);transition:opacity .16s}

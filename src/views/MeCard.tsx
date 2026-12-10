@@ -1,4 +1,4 @@
-import { Seg } from "../components/ui";
+import { Menu, type MenuItem } from "../components/ui";
 import { usePersist } from "../components/usePersist";
 import type { Ev } from "./pages/work/calendar/model";
 import * as M from "./topbar/model";
@@ -9,7 +9,7 @@ import "../styles/me.css";
    until the next meeting (or an hour); Away hands approvals to your delegate.
    The top-bar island and Team today read the same status. */
 
-const MODES = [
+const MODES: { id: M.Mode; label: string }[] = [
   { id: "available", label: "Available" },
   { id: "focus", label: "Focus" },
   { id: "away", label: "Away" },
@@ -47,7 +47,8 @@ export function MeRow() {
   );
 }
 
-/** Available, Focus or Away, and one line on what that does right now. */
+/** Available, Focus or Away as one compact selector. What the choice does sits in the menu
+ *  and the tooltip, so the card stays one line. */
 export function MeStatus() {
   const { status, pick } = useStatus();
   const note =
@@ -56,12 +57,26 @@ export function MeStatus() {
       : status.mode === "away"
         ? M.ME.delegate + " has your approvals. Urgent still gets through."
         : "Everything reaches you as it lands.";
+  const items: MenuItem[] = MODES.map((m) => ({
+    label: m.id === "focus" ? "Focusing" : m.label,
+    icon: <span className={"me-dot is-" + m.id} />,
+    onSelect: () => pick(m.id),
+  }));
   return (
-    <div className="me-status">
-      <Seg size="sm" label="Your status" value={status.mode} onPick={pick} items={MODES} />
-      <p className="me-status-note" key={status.mode}>
-        {note}
-      </p>
+    <div className="me-status is-compact">
+      <Menu
+        label="Your status"
+        items={items}
+        trigger={(open, toggle) => (
+          <button type="button" className="me-status-btn" aria-expanded={open} aria-haspopup="menu" title={note} onClick={toggle}>
+            <span className={"me-dot is-" + status.mode} />
+            <span>{status.mode === "focus" ? "Focusing" : WORD[status.mode]}</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="m7 10 5 5 5-5" />
+            </svg>
+          </button>
+        )}
+      />
     </div>
   );
 }
